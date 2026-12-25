@@ -130,7 +130,7 @@ class Record extends Auth
         return $this->fetch();
     }
 
-        public  function clone_new()
+    public  function clone_new()
     {
         $id = input('param.id');
         $originalData = db('record')->find($id);
@@ -142,7 +142,8 @@ class Record extends Auth
             if (request()->isPost()) {
                 $postData = input('post.');
                 foreach (['start_time', 'end_time', 'project_subcompany', 'apply_depart', 'apply_person', 'project_name', 'support_type', 'support_person', 'position', 'work_time', 'overtime', 'status', 'out_work_way', 'support_result', 'report_document', 'doc_folder', 'remarks'] as $field) {
-                    if (!empty($postData[$field]) || $postData[$field] !== '') {
+                    // 只回填有值的字段，空值也保留POST传来的值
+                    if (array_key_exists($field, $postData)) {
                         $data[$field] = $postData[$field];
                     }
                 }
