@@ -20,7 +20,11 @@ class Record extends Validate
         'overtime' => 'regex:worktime',
         'status' => 'require',
         'start_time' => 'dateFormat:Y-m-d',
-        'end_time' => 'dateFormat:Y-m-d|egt:start_time|checkEndtime:start_time'
+        'end_time' => 'dateFormat:Y-m-d|egt:start_time|checkEndtime:start_time',
+        'remarks' => 'max:200',
+        'report_document' => 'max:200',
+        'support_result' => 'max:500',
+        'doc_folder' => 'max:100',
 
     ];
 
@@ -38,6 +42,10 @@ class Record extends Validate
         'start_time.dateFormat' => '开始时间格式不正确',
         'end_time.dateFormat' => '结束时间格式不正确',
         'end_time.egt' => '结束时间必须大于开始时间',
+        'remarks.max' => '备注内容不能超过200字',
+        'report_document.max' => '相关文档地址不能超过200字',
+        'support_result.max' => '支持成果描述不能超过500字',
+        'doc_folder.max' => '文档存放目录不能超过100字',
     ];
 
     protected function checkEndtime($value, $rule, $data)
