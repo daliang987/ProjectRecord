@@ -130,40 +130,41 @@ class Record extends Auth
         return $this->fetch();
     }
 
-    public  function clone_new()
+        public  function clone_new()
     {
         $id = input('param.id');
-        $data = db('record')->find($id);
+        $originalData = db('record')->find($id);
         $com = db('company')->where('com_pid', 0)->select();
         $this->assign("_com", $com);
-        if ($data && ($data['support_person'] == session('username') || session('isadmin'))) {
-            $this->assign('data', $data);
+        if ($originalData && ($originalData['support_person'] == session('username') || session('isadmin'))) {
+            $data = $originalData;
+            unset($data['id']); // 移除id，保证是新创建记录而不是覆盖
+            if (request()->isPost()) {
+                $postData = input('post.');
+                foreach (['start_time', 'end_time', 'project_subcompany', 'apply_depart', 'apply_person', 'project_name', 'support_type', 'support_person', 'position', 'work_time', 'overtime', 'status', 'out_work_way', 'support_result', 'report_document', 'doc_folder', 'remarks'] as $field) {
+                    if (!empty($postData[$field]) || $postData[$field] !== '') {
+                        $data[$field] = $postData[$field];
+                    }
+                }
+                // 处理其他支持类型
+                if ($postData['support_type'] == '其他') {
+                    $data['support_type'] = $postData['other'] != '' ? $postData['other'] : '其他';
+                }
+                $res = $this->db->store($data);
+                if ($res['valid']) {
+                    $this->success($res['msg'], 'index');
+                } else {
+                    $this->error($res['msg']);
+                }
+            }
         } else {
             $this->error('非法修改或找不到记录');
         }
 
-        if (request()->isPost()) {
-            $data = input('post.');
-        
-            // halt($data);
-            // 其他类型支持处理
-            if ($data['support_type'] == '其他') {
-                if ($data['other'] != '') {
-                    $data['support_type'] = $data['other'];
-                } else {
-                    $data['support_type'] = '其他';
-                }
-            }
-            $res = $this->db->store($data);
-            if ($res['valid']) {
-                $this->success($res['msg'], 'index');
-            } else {
-                $this->error($res['msg']);
-            }
-        }
-
+        $this->assign('data', $data);
         return $this->fetch();
     }
+
 
     public function validateExcel($data)
     {
