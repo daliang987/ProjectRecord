@@ -102,7 +102,7 @@
             </div>
             <div class="form-group has-feedback">
                 <label for="date_timepicker_start">实际开始时间</label>
-                <input id="date_timepicker_start" autocomplete="off" name="start_time" class="form-control" value=""
+                <input id="date_timepicker_start" autocomplete="off" name="start_time" class="form-control" value="{:input('post.start_time')}"
                     aria-describedby="date_timepicker_start">
                 <span class="glyphicon glyphicon-asterisk form-control-feedback" aria-hidden="true"></span>
                 <span id="date_timepicker_start" class="sr-only">(success)</span>
@@ -110,7 +110,7 @@
             </div>
             <div class="form-group" id="time_end_form_group">
                 <label for="date_timepicker_end">实际结束时间</label>
-                <input id="date_timepicker_end" autocomplete="off" name="end_time" class="form-control" value="">
+                <input id="date_timepicker_end" autocomplete="off" name="end_time" class="form-control" value=="{:input('post.end_time')}">
                 <span class="help-block">支持的实际结束时间 <span id="time_tip">&nbsp;</span></span>
             </div>
             <div class="form-group has-feedback">
